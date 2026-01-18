@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>参考文献作成/web</title>
+  <link rel="icon" href="Icooon.png" type="image/png">
+  <style>
+/* ===== ベース ===== */
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: linear-gradient(135deg, #e8eef5, #f6f9fc);
+  color: #333;
+}
+
+/* ===== アプリ全体 ===== */
+body > h1 {
+  background: #2f6fed;
+  color: #fff;
+  padding: 16px;
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+/* ===== ナビ（タブ風） ===== */
+body > button {
+  background: #f0f3f8;
+  border: none;
+  padding: 12px 18px;
+  margin: 0;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+body > button:hover {
+  background: #e3e8f0;
+}
+
+body > button:focus {
+  outline: none;
+}
+
+/* ===== コンテンツエリア ===== */
+#menu,
+#urlPage,
+#book,
+#sort {
+  background: #ffffff;
+  margin: 20px auto;
+  padding: 24px;
+  max-width: 920px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  animation: fade 0.25s ease;
+}
+
+/* ===== 見出し ===== */
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+  border-left: 6px solid #2f6fed;
+  padding-left: 12px;
+}
+
+h3 {
+  margin-top: 24px;
+  color: #2f6fed;
+}
+
+/* ===== 入力欄 ===== */
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #2f6fed;
+  outline: none;
+}
+
+/* ===== ボタン（操作系） ===== */
+#urlPage button,
+#book button,
+#sort button {
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  margin-top: 14px;
+  margin-right: 6px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#urlPage button:hover,
+#book button:hover,
+#sort button:hover {
+  background: #245bd3;
+}
+
+/* 戻るボタン */
+#urlPage button:last-child,
+#book button:last-child,
+#sort button:last-child {
+  background: #9aa3ad;
+}
+
+#urlPage button:last-child:hover,
+#book button:last-child:hover,
+#sort button:last-child:hover {
+  background: #7f8790;
+}
+
+/* ===== テキストエリア ===== */
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-family: "Consolas", monospace;
+  resize: vertical;
+}
+
+/* ===== トップページ ===== */
+#menu {
+  line-height: 1.8;
+}
+
+/* ===== アニメーション ===== */
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 600px) {
+  body > button {
+    width: 100%;
+    border-bottom: none;
+    border-left: 5px solid transparent;
+    text-align: left;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<h1>参考文献作成</h1>
+
+<button onclick="show('menu')">トップ</button>
+<button onclick="show('urlPage')">参考文献作成（URL）</button>
+<button onclick="show('book')">参考文献作成（書籍）</button>
+<button onclick="show('sort')">並び替え</button>
+
+<hr>
+
+<!-- トップ -->
+<div id="menu">
+<p>ダウンロード・閲覧ありがとうございます。</p>
+目次 更新履歴（バージョン）<br>
+　　 サイトについて<br>
+　　 使い方<br>
+
+
+<h3>更新履歴（バージョン）</h3>
+1月18日・作成 バージョン0.1
+
+<h3>サイトについて</h3>
+公開日(最終): 2026年1月18日<br>
+参考文献を簡単に作成・管理するためのツールです。<br>
+作成者：A<br>
+AIによる自動生成コードを利用しています。<br>
+利用規約は、HTMLと同じフォルダにある「利用規約.txt」をご覧ください。<br>
+
+<h3>使い方</h3>
+参考文献作成（URL）または参考文献作成（書籍）を選択してください。<br>
+入力後「Enter」キーで次の項目にすぐ移動できます。<br>
+各項目を入力し、「追加」ボタンを押すと参考文献が生成されます。<br>
+生成された参考文献はテキストエリアに表示され、「コピー」ボタンを押すことでクリップボードにコピーできます。<br>
+「並び替え」ボタンを押すと、作者名で参考文献を並び替えることができます。<br>
+また、画面上部の「並び替え」ボタンから、既存の参考文献を作者名で並び替えることもできます。<br>
+
+</div>
+
+<!-- URL版 -->
+<div id="urlPage" style="display:none;">
+
+  <h2>参考文献作成（URL）</h2>
+
+  <label>作者名：</label>
+  <input id="author" onkeydown="next(event, 'year')"><br><br>
+
+  <label>公開年：</label>
+  <input id="year" type="number" onkeydown="next(event, 'title')"><br><br>
+
+  <label>タイトル：</label>
+  <input id="title" onkeydown="next(event, 'urlInput')"><br><br>
+
+  <label>URL：</label>
+  <input id="urlInput" onkeydown="enterToGenerate(event)"><br><br>
+
+  <button onclick="generate()">追加</button>
+  <button onclick="sortByAuthor()">並び替え</button>
+  <button onclick="copyResult()">コピー</button>
+  <button onclick="show('menu')">戻る</button>
+
+  <h3>結果</h3>
+  <textarea id="result" rows="10" cols="90" readonly></textarea>
+
+</div>
+
+<!-- 書籍版 -->
+<div id="book" style="display:none;">
+
+  <h2>参考文献作成（書籍・日本語）</h2>
+
+  <label>著者名：</label>
+  <input id="bookAuthor" onkeydown="next(event, 'bookYear')"><br><br>
+
+  <label>発行年：</label>
+  <input id="bookYear" type="number" onkeydown="next(event, 'bookTitle')"><br><br>
+
+  <label>タイトル：</label>
+  <input id="bookTitle" onkeydown="next(event, 'bookPublisher')"><br><br>
+
+  <label>出版社名：</label>
+  <input id="bookPublisher" onkeydown="enterToGenerateBook(event)"><br><br>
+
+  <button onclick="generateBook()">追加</button>
+  <button onclick="copyBookResult()">コピー</button>
+  <button onclick="show('menu')">戻る</button>
+
+  <h3>結果</h3>
+  <textarea id="bookResult" rows="8" cols="90" readonly></textarea>
+
+</div>
+
+<!-- 並び替え（今回はURLと共用） -->
+<div id="sort" style="display:none;">
+    <h2>参考文献 並び替え</h2>
+
+  <p>参考文献を1行ずつ貼り付けてください。</p>
+
+  <textarea id="sortInput" rows="10" cols="90"
+    placeholder='"山田太郎"(2022).「AI入門」.<https://example.com> 2026年1月18日閲覧.'></textarea>
+  <br><br>
+
+  <button onclick="sortText()">作者名で並び替え</button>
+  <button onclick="show('menu')">戻る</button>
+
+  <h3>並び替え結果</h3>
+  <textarea id="sortResult" rows="10" cols="90" readonly></textarea>
+</div>
+
+<script>
+/* 画面切り替え */
+function show(id) {
+  const pages = ["menu", "urlPage", "book", "sort"];
+  pages.forEach(p => {
+    document.getElementById(p).style.display =
+      (p === id) ? "block" : "none";
+  });
+}
+
+function sortText() {
+  const input = document.getElementById("sortInput").value;
+
+  // 行ごとに分割（空行は除外）
+  const lines = input.split("\n").filter(l => l.trim() !== "");
+
+  // 作者名で並び替え
+  lines.sort((a, b) => {
+    const authorA = getAuthor(a);
+    const authorB = getAuthor(b);
+    return authorA.localeCompare(authorB, "ja");
+  });
+
+  document.getElementById("sortResult").value = lines.join("\n");
+}
+
+// "作者名" を取り出す
+function getAuthor(line) {
+  const match = line.match(/"(.*?)"/);
+  return match ? match[1] : "";
+}
+
+
+/* Enterで次へ */
+function next(event, nextId) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    document.getElementById(nextId).focus();
+  }
+}
+
+/* URL欄でEnter → 追加 */
+function enterToGenerate(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    generate();
+  }
+}
+
+let references = [];
+
+/* 生成 */
+function generate() {
+  const author = document.getElementById("author").value || "不明";
+  const year   = document.getElementById("year").value   || "不明";
+  const title  = document.getElementById("title").value  || "不明";
+  const url    = document.getElementById("urlInput").value || "不明";
+
+  const today = new Date();
+  const y = today.getFullYear();
+  const m = today.getMonth() + 1;
+  const d = today.getDate();
+
+  const reference =
+    `${author}(${year}).「${title}」.<${url}> ${y}年${m}月${d}日閲覧.`;
+
+  references.push({ author, text: reference });
+  render();
+
+  document.getElementById("author").value = "";
+  document.getElementById("year").value = "";
+  document.getElementById("title").value = "";
+  document.getElementById("urlInput").value = "";
+  document.getElementById("author").focus();
+}
+
+/* 作者名で並び替え */
+function sortByAuthor() {
+  references.sort((a, b) =>
+    a.author.localeCompare(b.author, "ja")
+  );
+  render();
+}
+
+/* 表示 */
+function render() {
+  document.getElementById("result").value =
+    references.map(r => r.text).join("\n");
+}
+
+/* コピー */
+function copyResult() {
+  navigator.clipboard.writeText(
+    document.getElementById("result").value
+  );
+  alert("コピーしました");
+}
+
+/* 書籍：Enterで生成 */
+function enterToGenerateBook(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    generateBook();
+  }
+}
+
+/* 書籍データ保存 */
+let bookReferences = [];
+
+/* 書籍生成（日本語・基本） */
+function generateBook() {
+  const author = document.getElementById("bookAuthor").value || "不明";
+  const year = document.getElementById("bookYear").value || "不明";
+  const title = document.getElementById("bookTitle").value || "不明";
+  const publisher = document.getElementById("bookPublisher").value || "不明";
+
+  const reference =
+    `${author}(${year}).『${title}』.${publisher}.`;
+
+  bookReferences.push(reference);
+  renderBook();
+
+  document.getElementById("bookAuthor").value = "";
+  document.getElementById("bookYear").value = "";
+  document.getElementById("bookTitle").value = "";
+  document.getElementById("bookPublisher").value = "";
+  document.getElementById("bookAuthor").focus();
+}
+
+/* 表示 */
+function renderBook() {
+  document.getElementById("bookResult").value =
+    bookReferences.join("\n");
+}
+
+/* コピー */
+function copyBookResult() {
+  navigator.clipboard.writeText(
+    document.getElementById("bookResult").value
+  );
+  alert("コピーしました");
+}
+
+
+</script>
+
+</body>
+</html>
